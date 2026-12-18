@@ -1,4 +1,3 @@
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/readme/header-dark.png">
   <img src="brand/readme/header-light.png" alt="task-progress: Seeing how far along a task is, right above the prompt.">
@@ -9,6 +8,32 @@ A calm progress bar for Claude Code. When Claude works through a multi-step task
 ```
 ████████████░░░░░░░░ 3/5 · 60% · ~40s left  ▸ Run tests · 1m 5s · 7 actions  ctx ███░░ 48%
 ```
+
+## Install
+
+At the prompt of a terminal Claude Code session:
+
+```
+/plugin install task-progress --marketplace chaekim96/task-progress
+```
+
+From a shell:
+
+```bash
+claude plugin install task-progress --marketplace chaekim96/task-progress
+```
+
+In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `chaekim96/task-progress`, then Add plugin.
+
+Answer `y` to add the marketplace, then pick a scope (user scope loads it in every session).
+
+## Screenshots
+
+These show the first version (0.1): the band and the pane without the 0.2 additions (time left, actions, context bar).
+
+![Claude Code with the task-progress band above the prompt reading 3/6, 50%, with the step in progress, and the /task-progress pane beside it.](docs/screenshots/band-and-pane.jpg)
+
+![The /task-progress pane at 3 of 6: three steps done with a check, one in progress, two pending.](docs/screenshots/pane.jpg)
 
 ## Why I built it
 
@@ -43,24 +68,6 @@ It's a Claude Code hooks module (a "mod"). A `tool.call` hook watches the main s
 
 Subagents keep their own lists, so their task calls are ignored.
 
-## Install
-
-At the prompt of a terminal Claude Code session:
-
-```
-/plugin install task-progress --marketplace chaekim96/task-progress
-```
-
-From a shell:
-
-```bash
-claude plugin install task-progress --marketplace chaekim96/task-progress
-```
-
-In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `chaekim96/task-progress`, then Add plugin.
-
-Answer `y` to add the marketplace, then pick a scope (user scope loads it in every session).
-
 ## Develop
 
 ```bash
@@ -71,6 +78,12 @@ claude plugin test .
 Tests in `hooks/register.test.tsx` run the band and pane against a fake clock: the desktop and `TodoWrite` lists, time left, action counts, sub-bars, the once-only toast and chime, the stuck colour and its timer, pane durations and history, and the context bar. `hooks/lib.test.ts` covers the pure helpers.
 
 `scripts/make-chime.mjs` regenerates `assets/chime.wav`.
+
+## Status
+
+- Version 0.2.0. All 17 tests pass (`claude plugin test .`).
+- Checked by hand with a live 4-step task in the desktop app's Code tab: the band filled to 4/4 and turned green.
+- Not possible yet: progress in the session sidebar, so you could see every session at once. Mods can't draw there.
 
 ---
 
